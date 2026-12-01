@@ -91,4 +91,4 @@ See [review quality](docs/review-quality.md), [evaluation baseline](docs/evaluat
 
 ## Shared guidance
 
-[Oddmash Skills](https://github.com/Oddmash/oddmash-skills) owns reusable work methods. This repository owns executable agents and operational controls. See the [skill integration contract](docs/skill-integration.md) for the approved reference, upgrade procedure, and boundaries.
+[Oddmash AI Skills catalog](https://github.com/Oddmash/oddmash-ai/tree/main/catalog) owns reusable work methods. This repository owns executable agents and operational controls. See the [skill integration contract](docs/skill-integration.md) for the approved reference, upgrade procedure, and boundaries.
