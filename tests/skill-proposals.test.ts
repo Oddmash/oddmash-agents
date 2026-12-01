@@ -7,7 +7,7 @@ const category = 'ui-feedback';
 const title = 'Skill proposal: oddmash-ux-design (ui-feedback)';
 const marker = '<!-- oddmash-skill-proposal:oddmash-ux-design:ui-feedback -->';
 const evidenceMarker = '<!-- oddmash-skill-evidence:ui-feedback -->';
-const catalog = '/repos/Oddmash/oddmash-skills';
+const catalog = '/repos/Oddmash/oddmash-ai';
 
 function fixture(options: { issues?: unknown[]; comments?: unknown[]; privateRepo?: boolean; unmerged?: boolean; repeatingPage?: boolean } = {}) {
   const writes: { path: string; body?: object }[] = [];
@@ -32,6 +32,8 @@ test('restricts input to distinct product PR references and approved quality cat
     [category, examples[0], 'oddmash/JULIYA#17'],
     [category, examples[0], 'External/product#22'],
     [category, examples[0], 'Oddmash/oddmash-agents#22'],
+    [category, examples[0], 'Oddmash/oddmash-ai#22'],
+    [category, examples[0], 'Oddmash/oddmash-skills#22'],
     [category, examples[0], 'Oddmash/product#0'],
     [category, ...examples, '--publish']
   ]) assert.throws(() => parseProposalArgs(args));
@@ -43,6 +45,7 @@ test('preview includes only controlled text and canonical public references; pub
   const preview = await proposeSkillImprovement(request, [category, ...examples]);
   assert.equal(preview.action, 'create-preview');
   assert.equal(preview.title, title);
+  assert.match(preview.body ?? '', /catalog\/skills\/oddmash-ux-design\/SKILL\.md/);
   assert.match(preview.body ?? '', /https:\/\/github\.com\/Oddmash\/juliya\/pull\/17/);
   assert.equal(writes.length, 0);
   assert.deepEqual(await proposeSkillImprovement(request, [category, ...examples, '--confirm-gap', '--publish']), { action: 'created', number: 101 });

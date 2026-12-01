@@ -1,6 +1,6 @@
 # Shared skill integration
 
-The organization [working agreements](https://github.com/Oddmash/.github/blob/main/AGENTS.md) and [AI review policy](https://github.com/Oddmash/.github/blob/main/docs/AI-CODE-REVIEW.md) define the operational boundaries. The [skills catalog](https://github.com/Oddmash/oddmash-skills) defines reusable methods. Product repositories define their own contracts and verification commands.
+The organization [working agreements](https://github.com/Oddmash/.github/blob/main/AGENTS.md) and [AI review policy](https://github.com/Oddmash/.github/blob/main/docs/AI-CODE-REVIEW.md) define the operational boundaries. The [skills catalog](https://github.com/Oddmash/oddmash-ai/tree/main/catalog) defines reusable methods. Product repositories define their own contracts and verification commands.
 
 ## Runtime sources
 
@@ -18,7 +18,9 @@ Each assessment uses the compact runtime advisory section of an Oddmash skill. T
 
 Lead also reads the organization agreements and review policy. For PR work, each role reads the project root `AGENTS.md` and eligible guidance along the directories of its selected changed files at the exact PR base SHA. Triage uses the root guide at the verified default-branch commit. QA and Release preparation use the root guide at the verified main candidate. Project guidance must match the returned Git blob hash. Model requests use the existing privacy filters and byte limits. Project guidance reads prioritize the root guide and are limited to forty files for Lead and twelve per specialist assessment. A missing project guide leaves the remaining approved guidance available. Lead stops when GitHub reports an error other than a missing guide.
 
-## Upgrade procedure
+## Legacy bundle reproduction
+
+This repository remains the production source until the separately reviewed Agent cutover. The commands below reproduce the previously approved legacy catalog revision only; new skill development and bundle upgrades are reviewed in [Oddmash AI](https://github.com/Oddmash/oddmash-ai/blob/main/docs/skill-integration.md). Do not substitute a mutable catalog or change production pins during the Skills handoff.
 
 1. Review the changes to the relevant runtime advisory sections in the catalog. Fix shared guidance in the catalog first so all consumers can reference the same decision criteria.
 2. Regenerate the bundle from the exact approved catalog commit.
@@ -37,7 +39,7 @@ Skills never grant invocation, repository access, posting, merging, or deploymen
 
 ## Recurring quality feedback
 
-Use the catalog's [skill improvement proposal workflow](https://github.com/Oddmash/oddmash-skills/blob/main/docs/skill-improvement-proposals.md) for recurring confirmed non-security feedback across separate product PRs. This is a maintainer-reviewed improvement queue, not a change to review, advisory or deployment behavior. Agent comments can supply evidence, but they do not authorize publication or mutate guidance.
+Use the catalog's [skill improvement proposal workflow](https://github.com/Oddmash/oddmash-ai/blob/main/catalog/docs/skill-improvement-proposals.md) for recurring confirmed non-security feedback across separate product PRs. This is a maintainer-reviewed improvement queue, not a change to review, advisory or deployment behavior. Agent comments can supply evidence, but they do not authorize publication or mutate guidance.
 
 Run the proposal helper from this repository using the maintainer's existing authenticated GitHub CLI session. Categorize two to eight distinct public merged PRs, read their review discussions, confirm the same actionable quality problem and inspect the currently owning skill for a genuine shared gap. For example, use the following format with real, verified PR numbers:
 

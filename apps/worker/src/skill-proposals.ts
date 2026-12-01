@@ -12,7 +12,7 @@ type Evidence = { repository: string; number: number; reference: string };
 type Issue = { number: number; title: string; body: string | null; state: string; pull_request?: unknown };
 type Comment = { body: string | null; author_association?: string };
 type Request = <T>(path: string, method?: 'GET' | 'POST', body?: object) => Promise<T>;
-const catalog = '/repos/Oddmash/oddmash-skills';
+const catalog = '/repos/Oddmash/oddmash-ai';
 const categoryNames = Object.keys(categories);
 
 export function parseProposalArgs(args: string[]) {
@@ -28,7 +28,7 @@ export function parseProposalArgs(args: string[]) {
     if (!match) throw new Error('Invalid source PR reference; use Oddmash/repository#number');
     const repository = 'Oddmash/' + match[1].toLowerCase();
     const number = Number(match[2]);
-    if (['Oddmash/oddmash-skills', 'Oddmash/oddmash-agents'].includes(repository)) throw new Error('Use product quality evidence only');
+    if (['Oddmash/oddmash-skills', 'Oddmash/oddmash-agents', 'Oddmash/oddmash-ai'].includes(repository)) throw new Error('Use product quality evidence only');
     return { repository, number, reference: `https://github.com/${repository}/pull/${number}` };
   });
   if (new Set(evidence.map(item => item.reference)).size !== evidence.length) throw new Error('Evidence must contain distinct PRs');
@@ -65,7 +65,7 @@ export async function proposeSkillImprovement(request: Request, args: string[]) 
   const existing = issues[0];
   const references = evidence.map(item => item.reference);
   const list = (values: string[]) => values.map(value => `- ${value}`).join('\n');
-  const body = `${marker}\n\n## Area\n\n${scope}. Review \`skills/${skill}/SKILL.md\` for a reusable guidance gap.\n\n## Verified examples\n\n${list(references)}\n\n## Acceptance\n\n- [ ] Confirm the shared guidance gap rather than a product-only defect.\n- [ ] Update the owning skill through a reviewed PR and realistic verification.\n- [ ] Preserve independent consumer revision pins; no automatic adoption.\n`;
+  const body = `${marker}\n\n## Area\n\n${scope}. Review \`catalog/skills/${skill}/SKILL.md\` for a reusable guidance gap.\n\n## Verified examples\n\n${list(references)}\n\n## Acceptance\n\n- [ ] Confirm the shared guidance gap rather than a product-only defect.\n- [ ] Update the owning skill through a reviewed PR and realistic verification.\n- [ ] Preserve independent consumer revision pins; no automatic adoption.\n`;
   if (!existing) {
     if (!publish) return { action: 'create-preview', title, body };
     const created = await request<{ number: number }>(`${catalog}/issues`, 'POST', { title, body });
